@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://o7na2pn8kdbi"]
+
+[ext_resource type="PackedScene" uid="uid://c5admd7gv7keo" path="res://wall.tscn" id="1_ubfh8"]
+
+[node name="Arena" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.3854925, 0.38549247, 0.38549247, 1)
+
+[node name="Top Wall" parent="." instance=ExtResource("1_ubfh8")]
+position = Vector2(640, 10)
+
+[node name="Bottom Wall" parent="." instance=ExtResource("1_ubfh8")]
+position = Vector2(640, 710)

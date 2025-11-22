@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://o6dk0670apiu"]
+
+[ext_resource type="PackedScene" uid="uid://o7na2pn8kdbi" path="res://arena.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bqwjrci3issjv" path="res://paddle.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Arena" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="P1" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(50, 360)
+
+[node name="P2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(1230, 360)
+input_prefix = "p2"

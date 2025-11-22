@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bqwjrci3issjv"]
+
+[ext_resource type="Script" uid="uid://do68til65btwy" path="res://paddle.gd" id="1_0sbc1"]
+
+[sub_resource type="Gradient" id="Gradient_0sbc1"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.3539879, 0.73113847, 0.1855697, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tbytw"]
+gradient = SubResource("Gradient_0sbc1")
+width = 20
+height = 100
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ut3sq"]
+size = Vector2(20, 100)
+
+[node name="Paddle" type="CharacterBody2D"]
+script = ExtResource("1_0sbc1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_tbytw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ut3sq")
