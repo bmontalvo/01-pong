@@ -5,6 +5,11 @@ signal scored(player)
 @export var speed: float = 400.0
 
 func _ready() -> void:
+	# Connect to theme change signal
+	GameTheme.theme_changed.connect(_on_theme_changed)
+	
+	# Apply initial color
+	apply_color()
 	reset_ball()
 
 func reset_ball() -> void:
@@ -39,3 +44,10 @@ func _on_goal_entered(area: Area2D) -> void:
 		scored.emit(1)  # Player 1 scores (left paddle)
 	
 	reset_ball()
+
+func _on_theme_changed(_theme_name: String) -> void:
+	apply_color()
+
+func apply_color() -> void:
+	var ball_color = GameTheme.get_ball_color()
+	$Sprite2D.modulate = ball_color

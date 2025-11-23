@@ -1,9 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://dvyajvc01elbr"]
+[gd_scene load_steps=6 format=3 uid="uid://dvyajvc01elbr"]
 
 [ext_resource type="Script" uid="uid://dwkryvkbvj3rq" path="res://ball.gd" id="1_x8fbi"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cbx31"]
-size = Vector2(15, 15)
+[sub_resource type="Gradient" id="Gradient_x8fbi"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_41u45"]
+gradient = SubResource("Gradient_x8fbi")
+width = 15
+height = 15
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x8fbi"]
 radius = 7.5
@@ -15,7 +21,7 @@ radius = 7.5
 script = ExtResource("1_x8fbi")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = SubResource("PlaceholderTexture2D_cbx31")
+texture = SubResource("GradientTexture2D_41u45")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_x8fbi")
