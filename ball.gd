@@ -29,13 +29,29 @@ func reset_ball() -> void:
 func _physics_process(delta: float) -> void:
 	var collision = move_and_collide(velocity * delta)
 	
+	check_scoring()
+	
 	if collision:
 		# Bounce off whatever we hit
 		velocity = velocity.bounce(collision.get_normal())
 		
-		# Optional: Add slight speed increase on paddle hit for excitement
-		# if collision.get_collider().is_in_group("paddles"):
-		#     velocity = velocity * 1.05
+		# Play appropriate sound based on what we hit
+		var collider = collision.get_collider()
+		if collider.is_in_group("paddles"):
+			$PaddleSoundHit.play()
+		else:
+			# Hit a wall
+			$WallHitSound.play()
+
+func check_scoring() -> void:
+	var screen_size = get_viewport_rect().size
+	
+	if position.x < 0:  # Position check, not Area2D signal
+		scored.emit(2)
+		reset_ball()
+	elif position.x > screen_size.x:
+		scored.emit(1)
+		reset_ball()
 
 func _on_goal_entered(area: Area2D) -> void:
 	if area.name == "LeftGoal":

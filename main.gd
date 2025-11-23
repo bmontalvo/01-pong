@@ -24,6 +24,7 @@ func _input(event: InputEvent) -> void:
 		GameTheme.cycle_theme()
 
 func _on_ball_scored(player: int) -> void:
+	$ScoreSound.play()
 	if player == 1:
 		player1_score += 1
 	elif player == 2:

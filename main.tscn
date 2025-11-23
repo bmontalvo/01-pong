@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://o6dk0670apiu"]
+[gd_scene load_steps=8 format=3 uid="uid://o6dk0670apiu"]
 
 [ext_resource type="Script" uid="uid://ckbiel6wjfqb0" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://o7na2pn8kdbi" path="res://arena.tscn" id="1_ig7tw"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://deovtpcxfptay" path="res://background.gd" id="2_7mycd"]
 [ext_resource type="PackedScene" uid="uid://qbd6idx1mbyg" path="res://ui.tscn" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dvyajvc01elbr" path="res://ball.tscn" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://cx6k1gord01f5" path="res://sounds/score-sound.wav" id="7_272bh"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_1bvp3")
@@ -27,3 +28,6 @@ input_prefix = "p2"
 position = Vector2(1230, 360)
 
 [node name="Ball" parent="." instance=ExtResource("3_h2yge")]
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_272bh")

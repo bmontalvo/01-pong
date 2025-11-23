@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://dvyajvc01elbr"]
+[gd_scene load_steps=7 format=3 uid="uid://dvyajvc01elbr"]
 
 [ext_resource type="Script" uid="uid://dwkryvkbvj3rq" path="res://ball.gd" id="1_x8fbi"]
+[ext_resource type="AudioStream" uid="uid://ccdyvotwxpuax" path="res://sounds/ball-bounce.wav" id="2_41u45"]
+[ext_resource type="AudioStream" uid="uid://f0tamb5yfxla" path="res://sounds/wall-bounce.wav" id="3_ktgx5"]
 
 [sub_resource type="Gradient" id="Gradient_x8fbi"]
 offsets = PackedFloat32Array(1)
@@ -14,9 +16,6 @@ height = 15
 [sub_resource type="CircleShape2D" id="CircleShape2D_x8fbi"]
 radius = 7.5
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_41u45"]
-radius = 7.5
-
 [node name="Ball" type="CharacterBody2D"]
 script = ExtResource("1_x8fbi")
 
@@ -26,9 +25,8 @@ texture = SubResource("GradientTexture2D_41u45")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_x8fbi")
 
-[node name="BallDetector" type="Area2D" parent="."]
+[node name="PaddleHitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_41u45")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BallDetector"]
-shape = SubResource("CircleShape2D_41u45")
-
-[connection signal="area_entered" from="BallDetector" to="." method="_on_goal_entered"]
+[node name="WallHitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_ktgx5")
