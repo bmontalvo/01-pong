@@ -1,15 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://o6dk0670apiu"]
+[gd_scene load_steps=6 format=3 uid="uid://o6dk0670apiu"]
 
+[ext_resource type="Script" uid="uid://ckbiel6wjfqb0" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://o7na2pn8kdbi" path="res://arena.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bqwjrci3issjv" path="res://paddle.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://qbd6idx1mbyg" path="res://ui.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dvyajvc01elbr" path="res://ball.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node2D"]
+script = ExtResource("1_1bvp3")
+
+[node name="UI" parent="." instance=ExtResource("2_lquwl")]
 
 [node name="Arena" parent="." instance=ExtResource("1_ig7tw")]
 
-[node name="P1" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(50, 360)
-
 [node name="P2" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(1230, 360)
+position = Vector2(50, 360)
 input_prefix = "p2"
+
+[node name="P1" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(1230, 360)
+
+[node name="Ball" parent="." instance=ExtResource("3_h2yge")]

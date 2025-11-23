@@ -18,4 +18,5 @@ size = Vector2(1280, 20)
 texture = SubResource("GradientTexture2D_xxgf6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("RectangleShape2D_oh6kn")

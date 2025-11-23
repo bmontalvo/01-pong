@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://o7na2pn8kdbi"]
+[gd_scene load_steps=3 format=3 uid="uid://o7na2pn8kdbi"]
 
 [ext_resource type="PackedScene" uid="uid://c5admd7gv7keo" path="res://wall.tscn" id="1_ubfh8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubfh8"]
+size = Vector2(20, 720)
 
 [node name="Arena" type="Node2D"]
 
@@ -14,3 +17,15 @@ position = Vector2(640, 10)
 
 [node name="Bottom Wall" parent="." instance=ExtResource("1_ubfh8")]
 position = Vector2(640, 710)
+
+[node name="LeftGoal" type="Area2D" parent="."]
+position = Vector2(-10, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftGoal"]
+shape = SubResource("RectangleShape2D_ubfh8")
+
+[node name="RightGoal" type="Area2D" parent="."]
+position = Vector2(1290, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightGoal"]
+shape = SubResource("RectangleShape2D_ubfh8")
