@@ -23,6 +23,7 @@ script = ExtResource("2_7mycd")
 [node name="P2" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(50, 360)
 input_prefix = "p2"
+is_ai = true
 
 [node name="P1" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(1230, 360)
